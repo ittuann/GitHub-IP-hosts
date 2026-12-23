@@ -2,7 +2,6 @@ name: Dependabot auto-merge
 
 on:
   pull_request:
-  workflow_dispatch:
 
 permissions:
   contents: write
@@ -12,7 +11,7 @@ jobs:
   dependabot-auto-merge:
     runs-on: ubuntu-latest
 
-    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    if: github.actor == 'dependabot[bot]' && github.event.pull_request.user.login == 'dependabot[bot]'
 
     steps:
       - name: Dependabot metadata
@@ -21,9 +20,11 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Auto merge for Dependabot patch release PRs
-        if: ${{ steps.dependabot-metadata.outputs.update-type == 'version-update:semver-minor' }}
+      - name: Auto merge for Dependabot minor and patch PRs
+        if: >-
+          steps.dependabot-metadata.outputs.update-type == 'version-update:semver-minor' ||
+          steps.dependabot-metadata.outputs.update-type == 'version-update:semver-patch'
         run: gh pr merge --squash --auto "$PR_URL"
         env:
-          PR_URL: ${{github.event.pull_request.html_url}}
-          GH_TOKEN: ${{secrets.GITHUB_TOKEN}}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

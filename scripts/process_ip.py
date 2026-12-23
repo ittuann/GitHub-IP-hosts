@@ -176,7 +176,6 @@ def select_first_ip(ip_list: list[URLIPMapping]) -> list[URLIPMapping]:
     for record in ip_list:
         if record.url not in first_ips:
             first_ips[record.url] = record.ip
-            logging.info(f"{record.url} 第一个IP地址: {record.ip}")
 
     return [URLIPMapping(url, ip) for url, ip in first_ips.items()]
 
