@@ -58,9 +58,11 @@ def main():
     logging.info("格式化 hosts_single 字符串")
     host_single_strings = format_host_strings(ips_single)
 
+    hosts_head = get_hosts_head_str()
+
     logging.info("写入 hosts_single 文件")
     with open(PROJECT_ROOT / "hosts_single", "w", encoding="utf-8") as file:
-        file.write(get_hosts_head_str() + host_single_strings + "\n\n# GitHub IP hosts End\n")
+        file.write(hosts_head + host_single_strings + "\n\n# GitHub IP hosts End\n")
 
     logging.info("限制每个 URL 的限定数量的 IP 地址")
     ips_res_limited = select_limited_ips(ips_res, args.max_ips_per_url)
@@ -69,7 +71,7 @@ def main():
     host_strings = format_host_strings(ips_res_limited)
 
     logging.info("写入 hosts 文件")
-    host_content = get_hosts_head_str() + host_strings + "\n\n# GitHub IP hosts End\n"
+    host_content = hosts_head + host_strings + "\n\n# GitHub IP hosts End\n"
     with open(PROJECT_ROOT / "hosts", "w", encoding="utf-8") as file:
         file.write(host_content)
 

@@ -59,14 +59,18 @@ def get_time_str() -> str:
     return date_str
 
 
-def get_hosts_head_str() -> str:
+def get_hosts_head_str(time_str: str | None = None) -> str:
     """获取hosts文件的头部字符串。
+
+    Parameters:
+        time_str (str | None): 指定的时间字符串 未提供时自动获取当前时间。
 
     Returns:
         str: hosts文件的头部字符串。
     """
+    resolved_time = time_str if time_str is not None else get_time_str()
     return f"""# GitHub IP hosts Start
-# Auto update time: {get_time_str()}
+# Auto update time: {resolved_time}
 # IP 可能会随时变化，为确保不错过重要更新，请前往 GitHub 项目页面 Star 这个仓库，以及时获取最新数据和信息
 # GitHub URL: https://github.com/ittuann/GitHub-IP-hosts
 

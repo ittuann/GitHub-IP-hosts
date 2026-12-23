@@ -1,5 +1,5 @@
 [build-system]
-requires = ["uv_build >= 0.12.0, <0.13.0"]
+requires = ["uv_build >= 0.12.0, <0.14.0"]
 build-backend = "uv_build"
 
 [project]
@@ -19,6 +19,9 @@ dependencies = [
   "pydantic>=2.13.4"
 ]
 
+[project.scripts]
+github-ip-hosts = "scripts.main:main"
+
 [project.urls]
 Homepage = "https://github.com/ittuann/GitHub-IP-hosts"
 Repository = "https://github.com/ittuann/GitHub-IP-hosts"
@@ -37,7 +40,11 @@ dev = [
 ]
 
 [tool.uv]
-package = false
+package = true
+
+[tool.uv.build-backend]
+module-name = "scripts"
+module-root = ""
 
 [tool.black]
 line-length = 120

@@ -316,7 +316,7 @@ wheels = [
 [[package]]
 name = "github-ip-hosts"
 version = "0.1.1"
-source = { virtual = "." }
+source = { editable = "." }
 dependencies = [
     { name = "pydantic" },
     { name = "requests", extra = ["socks"] },

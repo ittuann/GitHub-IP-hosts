@@ -55,7 +55,6 @@ GITHUB_URLS: list[str] = [
     "fulcio.githubapp.com",
     "ghcr.io",
     "gist.github.com",
-    "github-cloud.s3.amazonaws.com",
     "github-com.s3.amazonaws.com",
     "github.blog",
     "github.com",
