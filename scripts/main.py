@@ -19,10 +19,12 @@ Example:
 
 import argparse
 import logging
+import sys
 
-from scripts.constants import DNS_API_CLOUDFLARE, DNS_API_GOOGLE, GITHUB_URLS, PROJECT_ROOT
+from scripts.constants import DNS_API_CLOUDFLARE, DNS_API_GOOGLE, GITHUB_URLS, MIN_SUCCESS_RATE, PROJECT_ROOT
 from scripts.get_ip import get_all_ips
 from scripts.process_ip import (
+    check_min_resolution_rate,
     format_host_strings,
     merge_deduplicate_ips,
     select_first_ip,
@@ -49,8 +51,11 @@ def main():
     logging.info("合并并去重两个 API 的 IP 地址")
     ips_merged = merge_deduplicate_ips(ips_cloudflare, ips_google)
 
-    logging.info("按 TCP 443 连接耗时对每个 URL 的 IP 地址从快到慢排序")
+    logging.info("按 TLS 443 握手耗时及 SNI 证书校验筛选并排序每个 URL 的 IP 地址")
     ips_res = sort_ips_by_latency(ips_merged)
+
+    if not check_min_resolution_rate(ips_res, GITHUB_URLS, min_rate=MIN_SUCCESS_RATE):
+        sys.exit(1)
 
     # 排序后每个 URL 的第一个 IP 即为最佳 IP
     ips_single = select_first_ip(ips_res)

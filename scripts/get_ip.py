@@ -173,6 +173,5 @@ def get_all_ips(urls: list[str], dns_api: str, retries_num: int = 3) -> list[URL
 
         except RuntimeError as e:
             logging.error(f"{url} 无法解析IP地址: {e}")
-            results.append(URLIPMapping(url, "# "))
 
     return results

@@ -5,6 +5,7 @@ This module contains constants used for interacting with the GitHub API and DNS-
 Constants:
     DNS_API_CLOUDFLARE (str): URL for Cloudflare DNS-over-HTTPS API.
     DNS_API_GOOGLE (str): URL for Google DNS-over-HTTPS API.
+    MIN_SUCCESS_RATE (float): Minimum required ratio of domains with reachable TLS-verified IPs.
     GITHUB_URLS (List[str]): List of GitHub-related URLs.
     PROJECT_ROOT (Path): Project root directory.
 
@@ -25,6 +26,9 @@ DNS_API_CLOUDFLARE: str = "https://cloudflare-dns.com/dns-query"
 
 # Google DNS-over-HTTPS API
 DNS_API_GOOGLE: str = "https://dns.google/resolve"
+
+# 最低有效域名解析率阈值 (低于该比例时终止更新 hosts)
+MIN_SUCCESS_RATE: float = 0.8
 
 GITHUB_URLS: list[str] = [
     "alive.github.com",
